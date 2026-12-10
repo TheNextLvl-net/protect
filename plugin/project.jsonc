@@ -1,0 +1,36 @@
+{
+  "$schema": "https://github.com/java-package-manager/jpm/releases/latest/download/project.schema.json",
+  "name": "plugin",
+  "group": "net.thenextlvl.protect",
+  "package": "bundle",
+  "dev": {
+    "workspace:api": "*",
+    "github:TheNextLvl-net/i18n": "feat/jpm",
+    "dev.faststats.metrics:bukkit": "^0.33.0",
+    "org.bstats:bstats-bukkit": "^3.2.1",
+    "net.thenextlvl.version-checker:modrinth-paper": "^1.0.1",
+    "net.thenextlvl:nbt": "^4.3.6",
+    "com.fastasyncworldedit:FastAsyncWorldEdit-Bukkit": {
+      "exclude": ["*"],
+      "version": "^2.15.0"
+    },
+    "com.nexomc:nexo": {
+      "version": "^1.28.0",
+      "exclude": ["dev.triumphteam:*"]
+    },
+    "io.papermc.paper:paper-api": "26.3.build.+"
+  },
+  "repositories": ["https://repo.nexomc.com/releases"],
+  "relocate": {
+    "org.bstats": "net.thenextlvl.protect.metrics.bstats",
+    "dev.faststats": "net.thenextlvl.protect.metrics.faststats"
+  },
+  "filter": ["paper-plugin.yml"],
+  "scripts": {
+    "faststats-token": {
+      "run": "mkdir -p \"$JPM_GENERATED/META-INF/faststats\" && printf %s \"${FASTSTATS_TOKEN:-$(cat faststats.token 2>/dev/null)}\" | tr -d '[:space:]' > \"$JPM_GENERATED/META-INF/faststats/Protect.token\"",
+      "generates": "resources",
+      "inputs": ["faststats.token"]
+    }
+  }
+}

@@ -1,0 +1,164 @@
+name: "Protect"
+version: "${version}"
+api-version: "1.21.4"
+main: "net.thenextlvl.protect.ProtectPlugin"
+description: "Protect certain areas or entire worlds"
+load: "STARTUP"
+authors: [ "NonSwag" ]
+website: "https://thenextlvl.net/docs/protect"
+# folia-supported: true
+dependencies:
+  server:
+    FastAsyncWorldEdit:
+      load: "BEFORE"
+      required: true
+      join-classpath: true
+    Nexo:
+      load: "BEFORE"
+      required: false
+      join-classpath: true
+permissions:
+  protect.admin:
+    description: "Admin permissions for Protect"
+    children: [
+      "protect.bypass.admin",
+      "protect.command.area.create",
+      "protect.command.area.delete",
+      "protect.command.area.info",
+      "protect.command.area.list",
+      "protect.command.area.priority",
+      "protect.commands.area.flag",
+      "protect.commands.area.group",
+      "protect.commands.area.members",
+      "protect.commands.area.owner",
+      "protect.commands.area.parent",
+      "protect.commands.area.schematic"
+    ]
+  protect.bypass.admin:
+    description: "Allows players to bypass any restriction"
+    children: [
+      "protect.bypass.attack",
+      "protect.bypass.destroy",
+      "protect.bypass.enter",
+      "protect.bypass.entity-interact",
+      "protect.bypass.entity-shear",
+      "protect.bypass.interact",
+      "protect.bypass.knockback",
+      "protect.bypass.leave",
+      "protect.bypass.physical-interact",
+      "protect.bypass.place",
+      "protect.bypass.trample"
+    ]
+  protect.command.area.create:
+    children: [ "protect.command.area" ]
+  protect.command.area.delete:
+    children: [ "protect.command.area" ]
+  protect.command.area.flag:
+    children: [ "protect.command.area" ]
+  protect.command.area.flag.info:
+    children: [ "protect.command.area.flag" ]
+  protect.command.area.flag.list:
+    children: [ "protect.command.area.flag" ]
+  protect.command.area.flag.reset:
+    children: [ "protect.command.area.flag" ]
+  protect.command.area.flag.set:
+    children: [ "protect.command.area.flag" ]
+  protect.command.area.group:
+    children: [ "protect.command.area" ]
+  protect.command.area.group.add:
+    children: [ "protect.command.area.group" ]
+  protect.command.area.group.create:
+    children: [ "protect.command.area.group" ]
+  protect.command.area.group.delete:
+    children: [ "protect.command.area.group" ]
+  protect.command.area.group.list:
+    children: [ "protect.command.area.group" ]
+  protect.command.area.group.redefine:
+    children: [ "protect.command.area.group" ]
+  protect.command.area.group.remove:
+    children: [ "protect.command.area.group" ]
+  protect.command.area.info:
+    children: [ "protect.command.area" ]
+  protect.command.area.list:
+    children: [ "protect.command.area" ]
+  protect.command.area.members:
+    children: [ "protect.command.area" ]
+  protect.command.area.members.add:
+    children: [ "protect.command.area.members" ]
+  protect.command.area.members.list:
+    children: [ "protect.command.area.members" ]
+  protect.command.area.members.remove:
+    children: [ "protect.command.area.members" ]
+  protect.command.area.owner:
+    children: [ "protect.command.area" ]
+  protect.command.area.owner.remove:
+    children: [ "protect.command.area.owner" ]
+  protect.command.area.owner.set:
+    children: [ "protect.command.area.owner" ]
+  protect.command.area.parent:
+    children: [ "protect.command.area" ]
+  protect.command.area.parent.remove:
+    children: [ "protect.command.area.parent" ]
+  protect.command.area.parent.set:
+    children: [ "protect.command.area.parent" ]
+  protect.command.area.priority:
+    children: [ "protect.command.area" ]
+  protect.command.area.protect:
+    children: [ "protect.command.area" ]
+  protect.command.area.redefine:
+    children: [ "protect.command.area" ]
+  protect.command.area.schematic:
+    children: [ "protect.command.area" ]
+  protect.command.area.schematic.delete:
+    children: [ "protect.command.area.schematic" ]
+  protect.command.area.schematic.load:
+    children: [ "protect.command.area.schematic" ]
+  protect.command.area.schematic.save:
+    children: [ "protect.command.area.schematic" ]
+  protect.command.area.teleport:
+    children: [ "protect.command.area" ]
+  protect.commands.area.flag:
+    description: "Allows players to manage area flags"
+    children: [
+      "protect.command.area.flag.info",
+      "protect.command.area.flag.list",
+      "protect.command.area.flag.reset",
+      "protect.command.area.flag.set",
+      "protect.command.area.protect"
+    ]
+  protect.commands.area.group:
+    description: "Allows players to manage area groups"
+    children: [
+      "protect.command.area.group.add",
+      "protect.command.area.group.create",
+      "protect.command.area.group.delete",
+      "protect.command.area.group.list",
+      "protect.command.area.group.redefine",
+      "protect.command.area.group.remove"
+    ]
+  protect.commands.area.members:
+    description: "Allows players to manage area members"
+    children: [
+      "protect.command.area.members.add",
+      "protect.command.area.members.list",
+      "protect.command.area.members.remove"
+    ]
+  protect.commands.area.owner:
+    description: "Allows players to manage area owners"
+    children: [
+      "protect.command.area.owner.remove",
+      "protect.command.area.owner.set"
+    ]
+  protect.commands.area.parent:
+    description: "Allows players to manage area parents"
+    children: [
+      "protect.command.area.parent.remove"
+      "protect.command.area.parent.set"
+    ]
+  protect.commands.area.schematic:
+    description: "Allows players to manage area schematics"
+    children: [
+      "protect.command.area.schematic.delete"
+      "protect.command.area.schematic.load"
+      "protect.command.area.schematic.save"
+    ]

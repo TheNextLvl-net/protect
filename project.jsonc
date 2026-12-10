@@ -1,0 +1,20 @@
+{
+  "$schema": "https://github.com/java-package-manager/jpm/releases/latest/download/project.schema.json",
+  "name": "protect",
+  "version": "3.4.1",
+  "java": 25,
+  "license": "GPL-3.0-or-later",
+  "workspace": ["api", "plugin"],
+  "repositories": [
+    "https://maven.enginehub.org/repo/",
+    "https://repo.papermc.io/repository/maven-public/",
+    "https://repo.thenextlvl.net/releases/",
+    "https://repo.nexomc.com/releases" // fixme: repo should only be required to be defined in plugin/project.jsonc (fix in jpm)
+  ],
+  "extensions": {
+    "github:java-package-manager/jpm-changeset": "^0.8.0",
+    "github:java-package-manager/jpm-format": "^0.15.0",
+    "github:java-package-manager/maven-publish": "^0.9.0",
+    "github:java-package-manager/mc-publish": "^0.7.0"
+  }
+}

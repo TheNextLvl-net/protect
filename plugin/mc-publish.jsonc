@@ -1,0 +1,18 @@
+{
+  "modrinth": {
+    "project": "YNoH2pBx",
+    "loaders": ["paper"],
+    "gameVersions": ["26.1", "26.1.1", "26.1.2", "26.2", "26.3"],
+    "body": "../README.md",
+    "dependencies": [{ "project": "fastasyncworldedit", "type": "required" }]
+  },
+  "hangar": {
+    "project": "Protect",
+    "platforms": {
+      "paper": ["26.1", "26.1.1", "26.1.2", "26.2", "26.3"]
+    },
+    "page": "../README.md",
+    "dependencies": [{ "name": "FastAsyncWorldEdit", "required": true }]
+  },
+  "github": {}
+}
