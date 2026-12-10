@@ -9,7 +9,6 @@
     "https://maven.enginehub.org/repo/",
     "https://repo.papermc.io/repository/maven-public/",
     "https://repo.thenextlvl.net/releases/",
-    "https://repo.thenextlvl.net/snapshots/",
     "https://repo.nexomc.com/releases" // fixme: repo should only be required to be defined in plugin/project.jsonc (fix in jpm)
   ],
   "extensions": {
