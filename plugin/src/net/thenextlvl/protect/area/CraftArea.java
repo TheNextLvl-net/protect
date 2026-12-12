@@ -151,6 +151,7 @@ public abstract class CraftArea implements Area {
         return !event.isCancelled();
     }
 
+    @Override
     public boolean setPriority(final int priority) {
         if (this.priority == priority) return false;
         final var event = new AreaPriorityChangeEvent(this, priority);
