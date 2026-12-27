@@ -17,6 +17,10 @@ dependencies:
       load: "BEFORE"
       required: false
       join-classpath: true
+    ServiceIO:
+      load: "BEFORE"
+      required: false
+      join-classpath: true
 permissions:
   protect.admin:
     description: "Admin permissions for Protect"
