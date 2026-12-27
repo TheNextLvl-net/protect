@@ -99,7 +99,7 @@ public final class EntityListener implements Listener {
     public void onHangingBreak(final HangingBreakByEntityEvent event) {
         final var area = plugin.areaProvider().getArea(event.getEntity());
         event.setCancelled(!plugin.protectionService().canAttack(event.getRemover(), event.getEntity()));
-        plugin.failed(event.getRemover(), area, "area.failed.attack");
+        plugin.failed(EntityUtil.getAttacker(event.getRemover(), event.getEntity()), event, area, "area.failed.attack");
     }
 
     @EventHandler(priority = EventPriority.LOWEST, ignoreCancelled = true)
