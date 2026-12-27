@@ -4,6 +4,7 @@ import net.kyori.adventure.util.TriState;
 import net.thenextlvl.protect.ProtectPlugin;
 import net.thenextlvl.protect.area.Area;
 import net.thenextlvl.protect.flag.Flag;
+import net.thenextlvl.protect.utils.EntityUtil;
 import org.bukkit.Location;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
@@ -70,7 +71,8 @@ public final class CraftProtectionService implements ProtectionService {
     }
 
     @Override
-    public boolean canAttack(final Entity attacker, final Entity victim) {
+    public boolean canAttack(final Entity source, final Entity victim) {
+        final var attacker = EntityUtil.getAttacker(source, victim);
         final var flag = attacker.getType().equals(PLAYER) && victim.getType().equals(PLAYER)
                 ? plugin.flags.playerAttackPlayer : attacker.getType().equals(PLAYER)
                 ? plugin.flags.playerAttackEntity : victim.getType().equals(PLAYER)
@@ -89,8 +91,9 @@ public final class CraftProtectionService implements ProtectionService {
     }
 
     @Override
-    public boolean canKnockback(final Entity source, final Entity target) {
-        if (source.equals(target)) return true;
+    public boolean canKnockback(final Entity entity, final Entity target) {
+        if (entity.equals(target)) return true;
+        final var source = EntityUtil.getAttacker(entity, target);
 
         final var flag = plugin.flags.knockback;
         final var first = plugin.areaProvider().getArea(source);
