@@ -1,1 +1,4 @@
-{ "linter": { "quickFix": { "style": ["MissingOverrideAnnotation"] } } }
+{
+  "ignore": ["**/CHANGELOG.md"],
+  "linter": { "quickFix": { "style": ["MissingOverrideAnnotation"] } }
+}
