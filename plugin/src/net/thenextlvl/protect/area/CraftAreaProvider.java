@@ -35,7 +35,7 @@ public final class CraftAreaProvider implements AreaProvider {
     private static final String TEMP_SUFFIX = ".dat_tmp";
     private static final String BROKEN_SUFFIX = ".dat_broken";
 
-    private static final Comparator<Area> PRIORITY = Comparator.comparingInt(Area::getPriority)
+    public static final Comparator<Area> PRIORITY = Comparator.comparingInt(Area::getPriority)
             .thenComparing(Area::getName, Comparator.reverseOrder());
 
     private final Map<UUID, GlobalArea> globalAreas = new HashMap<>();

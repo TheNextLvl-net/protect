@@ -22,6 +22,8 @@ and global areas), a service API, and powerful flag-based protection rules.
 - Powerful flag system with inheritance/priority support for layered protection.
 - Built-in quality-of-life commands for members, owners, parents, schematics,
   and automatic protection presets.
+- [ServiceIO](https://github.com/TheNextLvl-net/service-io) support, so other
+  plugins can respect your areas without depending on Protect.
 
 ---
 

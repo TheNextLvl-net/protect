@@ -65,6 +65,7 @@ import net.thenextlvl.protect.masks.ProtectMaskManager;
 import net.thenextlvl.protect.region.GroupedRegion;
 import net.thenextlvl.protect.service.CraftProtectionService;
 import net.thenextlvl.protect.service.ProtectionService;
+import net.thenextlvl.protect.service.ServiceHook;
 import net.thenextlvl.protect.utils.MessageMigrator;
 import net.thenextlvl.protect.version.PluginVersionChecker;
 import org.bstats.bukkit.Metrics;
@@ -133,6 +134,7 @@ public final class ProtectPlugin extends JavaPlugin {
         getServer().getWorlds().forEach(areaProvider()::load);
         registerEvents();
         registerCommands();
+        registerServiceIO();
     }
 
     @Override
@@ -177,6 +179,11 @@ public final class ProtectPlugin extends JavaPlugin {
         getServer().getPluginManager().registerEvents(new WorldListener(this), this);
         final var nexo = getServer().getPluginManager().getPlugin("Nexo");
         if (nexo != null) registerNexoEvents(nexo);
+    }
+
+    private void registerServiceIO() {
+        final var serviceIO = getServer().getPluginManager().getPlugin("ServiceIO");
+        if (serviceIO != null && serviceIO.isEnabled()) ServiceHook.register(this, serviceIO);
     }
 
     private void registerNexoEvents(final Plugin nexo) {

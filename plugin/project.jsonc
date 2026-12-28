@@ -5,7 +5,7 @@
   "package": "bundle",
   "runtime": {
     "workspace:api": "*",
-    "github:TheNextLvl-net/i18n": "feat/jpm",
+    "net.thenextlvl:i18n": "^2.0.0",
     "dev.faststats.metrics:bukkit": "^0.33.0",
     "org.bstats:bstats-bukkit": "^3.2.1",
     "net.thenextlvl.version-checker:modrinth-paper": "^1.0.1",
@@ -20,7 +20,8 @@
       "version": "^1.28.0",
       "exclude": ["dev.triumphteam:*"]
     },
-    "io.papermc.paper:paper-api": "26.3.build.+"
+    "io.papermc.paper:paper-api": "26.3.build.+",
+    "net.thenextlvl:service-io": "3.0.0-rc.0"
   },
   "repositories": ["https://repo.nexomc.com/releases"],
   "relocate": {
